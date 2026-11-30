@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HogarFlex | Servicios para tu hogar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <nav class="navegacion">
+            <a href="#" class="logo">Hogar<span>Flex</span></a>
+
+            <div class="menu">
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <a href="#servicios" class="boton-menu">Solicitar servicio</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-contenido">
+                <span class="etiqueta">SOLUCIONES PARA TU HOGAR</span>
+
+                <h1>Todo lo que tu hogar necesita, en un solo lugar.</h1>
+
+                <p>
+                    Encuentra profesionales confiables para realizar
+                    reparaciones, mantenimiento y servicios para tu hogar.
+                </p>
+
+                <a href="#servicios" class="boton-principal">
+                    Explorar servicios
+                </a>
+            </div>
+
+            <div class="hero-imagen">
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"
+                    alt="Interior de un hogar moderno">
+            </div>
+        </section>
+
+        
+<section class="servicios" id="servicios">
+
+    <div class="titulo-seccion">
+        <span class="etiqueta">NUESTROS SERVICIOS</span>
+        <h2>¿Qué necesitas solucionar hoy?</h2>
+        <p>Encuentra el profesional adecuado para cada necesidad.</p>
+    </div>
+
+    <div class="buscador-servicios">
+        <input
+            type="text"
+            id="buscador"
+            placeholder="¿Qué servicio estás buscando?"
+        >
+    </div>
+
+    <div class="filtros">
+        <button class="filtro activo" data-categoria="todos">Todos</button>
+        <button class="filtro" data-categoria="plomeria">Plomería</button>
+        <button class="filtro" data-categoria="electricidad">Electricidad</button>
+        <button class="filtro" data-categoria="limpieza">Limpieza</button>
+        <button class="filtro" data-categoria="pintura">Pintura</button>
+        <button class="filtro" data-categoria="mantenimiento">Mantenimiento</button>
+        <button class="filtro" data-categoria="jardineria">Jardinería</button>
+    </div>
+
+    <div class="contenedor-servicios">
+
+        <article class="tarjeta-servicio" data-categoria="plomeria">
+            <div class="icono">🔧</div>
+            <h3>Plomería</h3>
+            <p>Reparación de tuberías, grifos y fugas de agua.</p>
+            <button class="boton-solicitar" data-servicio="Plomería">
+                Solicitar servicio
+            </button>
+        </article>
+
+        <article class="tarjeta-servicio" data-categoria="electricidad">
+            <div class="icono">💡</div>
+            <h3>Electricidad</h3>
+            <p>Instalaciones y reparaciones eléctricas.</p>
+            <button class="boton-solicitar" data-servicio="Electricidad">
+                Solicitar servicio
+            </button>
+        </article>
+
+        <article class="tarjeta-servicio" data-categoria="limpieza">
+            <div class="icono">🧹</div>
+            <h3>Limpieza</h3>
+            <p>Limpieza y organización de espacios del hogar.</p>
+            <button class="boton-solicitar" data-servicio="Limpieza">
+                Solicitar servicio
+            </button>
+        </article>
+
+        <article class="tarjeta-servicio" data-categoria="pintura">
+            <div class="icono">🎨</div>
+            <h3>Pintura</h3>
+            <p>Renovación de espacios y acabados.</p>
+            <button class="boton-solicitar" data-servicio="Pintura">
+                Solicitar servicio
+            </button>
+        </article>
+
+        <article class="tarjeta-servicio" data-categoria="mantenimiento">
+            <div class="icono">🛠️</div>
+            <h3>Mantenimiento</h3>
+            <p>Mantenimiento general de tu vivienda.</p>
+            <button class="boton-solicitar" data-servicio="Mantenimiento">
+                Solicitar servicio
+            </button>
+        </article>
+
+        <article class="tarjeta-servicio" data-categoria="jardineria">
+            <div class="icono">🌿</div>
+            <h3>Jardinería</h3>
+            <p>Cuidado de jardines y zonas verdes.</p>
+            <button class="boton-solicitar" data-servicio="Jardinería">
+                Solicitar servicio
+            </button>
+        </article>
+
+    </div>
+
+    <p id="sin-resultados" hidden>
+        No encontramos servicios que coincidan con tu búsqueda.
+    </p>
+
+</section>
+
+
+        <section class="nosotros" id="nosotros">
+    <h2>Hacemos más fácil el cuidado de tu hogar.</h2>
+
+    <p>
+        HogarFlex es una plataforma digital que conecta a personas
+        que necesitan servicios para el hogar con profesionales
+        capacitados para atender diferentes necesidades.
+    </p>
+
+    <div class="beneficios-nosotros">
+        <div>
+            <h3>Fácil y práctico</h3>
+            <p>Encuentra diferentes servicios en un solo lugar.</p>
+        </div>
+
+        <div>
+            <h3>Profesionales confiables</h3>
+            <p>Conecta con personas que ofrecen soluciones para tu hogar.</p>
+        </div>
+
+        <div>
+            <h3>Ahorra tiempo</h3>
+            <p>Solicita el servicio que necesitas de manera sencilla.</p>
+        </div>
+    </div>
+</section>
+<section class="contacto" id="contacto">
+    <h2>¿Necesitas ayuda en tu hogar?</h2>
+    <p>Encuentra una solución práctica con HogarFlex.</p>
+    <a href="#servicios" class="boton-principal">Ver servicios</a>
+</section>
+    </main>
+
+    <footer>
+        <p>© 2026 HogarFlex. Proyecto académico de desarrollo web.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
