@@ -1,54 +1,87 @@
-
-// BUSCADOR Y FILTROS DE SERVICIOS
-
+// HogarFlex: búsqueda, filtros, menú móvil y solicitudes de demostración
 const buscador = document.getElementById("buscador");
 const filtros = document.querySelectorAll(".filtro");
-const tarjetas = document.querySelectorAll(".tarjeta-servicio");
-
+const tarjetas = [...document.querySelectorAll(".tarjeta-servicio")];
+const sinResultados = document.getElementById("sin-resultados");
+const resultadoInfo = document.getElementById("resultado-info");
+const limpiarBusqueda = document.getElementById("limpiar-busqueda");
 let categoriaActual = "todos";
 
-// Función para filtrar los servicios
 function filtrarServicios() {
-    const texto = buscador.value.toLowerCase().trim();
-
-    tarjetas.forEach(tarjeta => {
-        const categoria = tarjeta.dataset.categoria;
-        const contenido = tarjeta.textContent.toLowerCase();
-
-        const coincideCategoria =
-            categoriaActual === "todos" ||
-            categoria === categoriaActual;
-
-        const coincideTexto = contenido.includes(texto);
-
-        tarjeta.style.display =
-            coincideCategoria && coincideTexto ? "block" : "none";
-    });
+  const texto = buscador.value.toLocaleLowerCase("es").trim();
+  let visibles = 0;
+  tarjetas.forEach((tarjeta) => {
+    const coincideCategoria = categoriaActual === "todos" || tarjeta.dataset.categoria === categoriaActual;
+    const coincideTexto = tarjeta.textContent.toLocaleLowerCase("es").includes(texto);
+    const mostrar = coincideCategoria && coincideTexto;
+    tarjeta.hidden = !mostrar;
+    if (mostrar) visibles++;
+  });
+  sinResultados.hidden = visibles !== 0;
+  resultadoInfo.textContent = `${visibles} ${visibles === 1 ? "servicio disponible" : "servicios disponibles"}`;
+  limpiarBusqueda.hidden = texto.length === 0;
 }
 
-// Activar los botones de categorías
-filtros.forEach(filtro => {
-    filtro.addEventListener("click", () => {
-        filtros.forEach(boton => boton.classList.remove("activo"));
-
-        filtro.classList.add("activo");
-
-        categoriaActual = filtro.dataset.categoria;
-
-        filtrarServicios();
+filtros.forEach((filtro) => {
+  filtro.addEventListener("click", () => {
+    filtros.forEach((boton) => {
+      boton.classList.remove("activo");
+      boton.setAttribute("aria-pressed", "false");
     });
+    filtro.classList.add("activo");
+    filtro.setAttribute("aria-pressed", "true");
+    categoriaActual = filtro.dataset.categoria;
+    filtrarServicios();
+  });
+});
+buscador.addEventListener("input", filtrarServicios);
+limpiarBusqueda.addEventListener("click", () => {
+  buscador.value = "";
+  filtrarServicios();
+  buscador.focus();
 });
 
-// Activar el buscador
-buscador.addEventListener("input", filtrarServicios);
+// Menú desplegable en pantallas pequeñas
+const menuToggle = document.getElementById("menu-toggle");
+const menu = document.getElementById("menu");
+menuToggle.addEventListener("click", () => {
+  const abierto = menu.classList.toggle("abierto");
+  menuToggle.setAttribute("aria-expanded", String(abierto));
+  menuToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  menuToggle.textContent = abierto ? "×" : "☰";
+});
+menu.querySelectorAll("a").forEach((enlace) => {
+  enlace.addEventListener("click", () => {
+    menu.classList.remove("abierto");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    menuToggle.textContent = "☰";
+  });
+});
 
-// Botones para solicitar servicios
+// Formulario demostrativo: no transmite datos a un servidor.
+const modal = document.getElementById("modal-solicitud");
+const servicioSeleccionado = document.getElementById("servicio-seleccionado");
+const formulario = document.getElementById("form-solicitud");
+const mensaje = document.getElementById("mensaje-formulario");
 const botonesSolicitud = document.querySelectorAll(".boton-solicitar");
 
-botonesSolicitud.forEach(boton => {
-    boton.addEventListener("click", () => {
-        const servicio = boton.dataset.servicio;
-
-        alert("¡Gracias por elegir HogarFlex! Has seleccionado el servicio de " + servicio + ".");
-    });
+botonesSolicitud.forEach((boton) => {
+  boton.addEventListener("click", () => {
+    servicioSeleccionado.textContent = boton.dataset.servicio;
+    formulario.reset();
+    mensaje.hidden = true;
+    if (typeof modal.showModal === "function") modal.showModal();
+  });
+});
+document.getElementById("cerrar-modal").addEventListener("click", () => modal.close());
+modal.addEventListener("click", (evento) => {
+  if (evento.target === modal) modal.close();
+});
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  if (!formulario.reportValidity()) return;
+  const nombre = document.getElementById("nombre").value.trim();
+  mensaje.textContent = `Gracias, ${nombre}. Tu solicitud de ${servicioSeleccionado.textContent} quedó registrada como demostración. Para recibir solicitudes reales, HogarFlex necesita conectarse a un servicio de envío o sistema de atención.`;
+  mensaje.hidden = false;
 });

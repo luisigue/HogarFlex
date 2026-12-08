@@ -1,182 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HogarFlex | Servicios para tu hogar</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HogarFlex reúne servicios para el cuidado y mantenimiento de tu hogar.">
+  <title>HogarFlex | Servicios para tu hogar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="encabezado">
+    <nav class="navegacion contenedor" aria-label="Navegación principal">
+      <a href="#inicio" class="logo" aria-label="HogarFlex, inicio">Hogar<span>Flex</span><small>Servicios para tu hogar</small></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <div class="menu" id="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a href="#servicios" class="boton-menu">Solicitar servicio <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <header class="encabezado">
-        <nav class="navegacion">
-            <a href="#" class="logo">Hogar<span>Flex</span></a>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-contenido contenedor">
+        <div class="hero-texto">
+          <span class="etiqueta"><span class="punto"></span> SOLUCIONES PARA TU HOGAR</span>
+          <h1>Tu hogar en buenas manos, <em>sin complicaciones.</em></h1>
+          <p>Encuentra en un solo lugar servicios para cuidar, reparar y mantener tu hogar. Elige lo que necesitas y conoce las opciones disponibles.</p>
+          <div class="hero-acciones">
+            <a href="#servicios" class="boton-principal">Explorar servicios <span aria-hidden="true">→</span></a>
+            <a href="#nosotros" class="enlace-secundario">Conoce HogarFlex</a>
+          </div>
+          <div class="hero-nota"><span aria-hidden="true">✓</span> Soluciones prácticas para cada espacio de tu hogar</div>
+        </div>
+        <div class="hero-imagen">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100&auto=format&fit=crop&q=85" alt="Sala luminosa de una vivienda moderna">
+          <div class="imagen-etiqueta"><span>⌂</span><div><strong>Un hogar que se siente bien</strong><small>Todo empieza con el cuidado</small></div></div>
+        </div>
+      </div>
+    </section>
 
-            <div class="menu">
-                <a href="#inicio">Inicio</a>
-                <a href="#servicios">Servicios</a>
-                <a href="#nosotros">Nosotros</a>
-                <a href="#contacto">Contacto</a>
-            </div>
-
-            <a href="#servicios" class="boton-menu">Solicitar servicio</a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero" id="inicio">
-            <div class="hero-contenido">
-                <span class="etiqueta">SOLUCIONES PARA TU HOGAR</span>
-
-                <h1>Todo lo que tu hogar necesita, en un solo lugar.</h1>
-
-                <p>
-                    Encuentra profesionales confiables para realizar
-                    reparaciones, mantenimiento y servicios para tu hogar.
-                </p>
-
-                <a href="#servicios" class="boton-principal">
-                    Explorar servicios
-                </a>
-            </div>
-
-            <div class="hero-imagen">
-                <img
-                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"
-                    alt="Interior de un hogar moderno">
-            </div>
-        </section>
-
-        
-<section class="servicios" id="servicios">
-
-    <div class="titulo-seccion">
-        <span class="etiqueta">NUESTROS SERVICIOS</span>
+    <section class="servicios seccion contenedor" id="servicios">
+      <div class="titulo-seccion">
+        <span class="etiqueta">LO QUE NECESITAS, MÁS CERCA</span>
         <h2>¿Qué necesitas solucionar hoy?</h2>
-        <p>Encuentra el profesional adecuado para cada necesidad.</p>
-    </div>
+        <p>Busca por nombre o selecciona una categoría para encontrar el servicio.</p>
+      </div>
+      <div class="buscador-servicios">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="buscador" placeholder="Ej. plomería, limpieza, pintura..." aria-label="Buscar servicios">
+        <button id="limpiar-busqueda" type="button" hidden>Limpiar</button>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar servicios por categoría">
+        <button class="filtro activo" data-categoria="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" data-categoria="plomeria" aria-pressed="false">Plomería</button>
+        <button class="filtro" data-categoria="electricidad" aria-pressed="false">Electricidad</button>
+        <button class="filtro" data-categoria="limpieza" aria-pressed="false">Limpieza</button>
+        <button class="filtro" data-categoria="pintura" aria-pressed="false">Pintura</button>
+        <button class="filtro" data-categoria="mantenimiento" aria-pressed="false">Mantenimiento</button>
+        <button class="filtro" data-categoria="jardineria" aria-pressed="false">Jardinería</button>
+      </div>
+      <div class="resultado-info" id="resultado-info" aria-live="polite">6 servicios disponibles</div>
+      <div class="contenedor-servicios">
+        <article class="tarjeta-servicio" data-categoria="plomeria"><div class="icono icono-verde">🔧</div><span class="servicio-tipo">REPARACIONES</span><h3>Plomería</h3><p>Reparación de tuberías, grifos y fugas de agua.</p><button class="boton-solicitar" data-servicio="Plomería">Solicitar servicio <span>→</span></button></article>
+        <article class="tarjeta-servicio" data-categoria="electricidad"><div class="icono icono-amarillo">💡</div><span class="servicio-tipo">INSTALACIONES</span><h3>Electricidad</h3><p>Instalaciones y reparaciones eléctricas para tu hogar.</p><button class="boton-solicitar" data-servicio="Electricidad">Solicitar servicio <span>→</span></button></article>
+        <article class="tarjeta-servicio" data-categoria="limpieza"><div class="icono icono-azul">🧹</div><span class="servicio-tipo">CUIDADO DEL HOGAR</span><h3>Limpieza</h3><p>Limpieza y organización de los espacios de tu vivienda.</p><button class="boton-solicitar" data-servicio="Limpieza">Solicitar servicio <span>→</span></button></article>
+        <article class="tarjeta-servicio" data-categoria="pintura"><div class="icono icono-rosa">🎨</div><span class="servicio-tipo">RENOVACIÓN</span><h3>Pintura</h3><p>Renovación de paredes, espacios y acabados.</p><button class="boton-solicitar" data-servicio="Pintura">Solicitar servicio <span>→</span></button></article>
+        <article class="tarjeta-servicio" data-categoria="mantenimiento"><div class="icono icono-naranja">🛠️</div><span class="servicio-tipo">MANTENIMIENTO</span><h3>Mantenimiento</h3><p>Apoyo para el cuidado y mantenimiento general de tu vivienda.</p><button class="boton-solicitar" data-servicio="Mantenimiento">Solicitar servicio <span>→</span></button></article>
+        <article class="tarjeta-servicio" data-categoria="jardineria"><div class="icono icono-verde">🌿</div><span class="servicio-tipo">ZONAS VERDES</span><h3>Jardinería</h3><p>Cuidado de jardines, plantas y zonas verdes.</p><button class="boton-solicitar" data-servicio="Jardinería">Solicitar servicio <span>→</span></button></article>
+      </div>
+      <p id="sin-resultados" class="sin-resultados" hidden>No encontramos servicios. Prueba con otra palabra o categoría.</p>
+    </section>
 
-    <div class="buscador-servicios">
-        <input
-            type="text"
-            id="buscador"
-            placeholder="¿Qué servicio estás buscando?"
-        >
-    </div>
-
-    <div class="filtros">
-        <button class="filtro activo" data-categoria="todos">Todos</button>
-        <button class="filtro" data-categoria="plomeria">Plomería</button>
-        <button class="filtro" data-categoria="electricidad">Electricidad</button>
-        <button class="filtro" data-categoria="limpieza">Limpieza</button>
-        <button class="filtro" data-categoria="pintura">Pintura</button>
-        <button class="filtro" data-categoria="mantenimiento">Mantenimiento</button>
-        <button class="filtro" data-categoria="jardineria">Jardinería</button>
-    </div>
-
-    <div class="contenedor-servicios">
-
-        <article class="tarjeta-servicio" data-categoria="plomeria">
-            <div class="icono">🔧</div>
-            <h3>Plomería</h3>
-            <p>Reparación de tuberías, grifos y fugas de agua.</p>
-            <button class="boton-solicitar" data-servicio="Plomería">
-                Solicitar servicio
-            </button>
-        </article>
-
-        <article class="tarjeta-servicio" data-categoria="electricidad">
-            <div class="icono">💡</div>
-            <h3>Electricidad</h3>
-            <p>Instalaciones y reparaciones eléctricas.</p>
-            <button class="boton-solicitar" data-servicio="Electricidad">
-                Solicitar servicio
-            </button>
-        </article>
-
-        <article class="tarjeta-servicio" data-categoria="limpieza">
-            <div class="icono">🧹</div>
-            <h3>Limpieza</h3>
-            <p>Limpieza y organización de espacios del hogar.</p>
-            <button class="boton-solicitar" data-servicio="Limpieza">
-                Solicitar servicio
-            </button>
-        </article>
-
-        <article class="tarjeta-servicio" data-categoria="pintura">
-            <div class="icono">🎨</div>
-            <h3>Pintura</h3>
-            <p>Renovación de espacios y acabados.</p>
-            <button class="boton-solicitar" data-servicio="Pintura">
-                Solicitar servicio
-            </button>
-        </article>
-
-        <article class="tarjeta-servicio" data-categoria="mantenimiento">
-            <div class="icono">🛠️</div>
-            <h3>Mantenimiento</h3>
-            <p>Mantenimiento general de tu vivienda.</p>
-            <button class="boton-solicitar" data-servicio="Mantenimiento">
-                Solicitar servicio
-            </button>
-        </article>
-
-        <article class="tarjeta-servicio" data-categoria="jardineria">
-            <div class="icono">🌿</div>
-            <h3>Jardinería</h3>
-            <p>Cuidado de jardines y zonas verdes.</p>
-            <button class="boton-solicitar" data-servicio="Jardinería">
-                Solicitar servicio
-            </button>
-        </article>
-
-    </div>
-
-    <p id="sin-resultados" hidden>
-        No encontramos servicios que coincidan con tu búsqueda.
-    </p>
-
-</section>
-
-
-        <section class="nosotros" id="nosotros">
-    <h2>Hacemos más fácil el cuidado de tu hogar.</h2>
-
-    <p>
-        HogarFlex es una plataforma digital que conecta a personas
-        que necesitan servicios para el hogar con profesionales
-        capacitados para atender diferentes necesidades.
-    </p>
-
-    <div class="beneficios-nosotros">
-        <div>
-            <h3>Fácil y práctico</h3>
-            <p>Encuentra diferentes servicios en un solo lugar.</p>
+    <section class="nosotros seccion" id="nosotros">
+      <div class="contenedor nosotros-contenido">
+        <div><span class="etiqueta">SOBRE HOGARFLEX</span><h2>Hacemos más fácil el cuidado de tu hogar.</h2></div>
+        <div><p>HogarFlex es una plataforma digital que reúne opciones de servicios domésticos para ayudar a las personas a encontrar soluciones para el mantenimiento y cuidado de sus hogares.</p>
+          <div class="beneficios-nosotros">
+            <div><span>01</span><section><h3>Fácil y práctico</h3><p>Diferentes servicios en un solo lugar.</p></section></div>
+            <div><span>02</span><section><h3>Opciones para tu hogar</h3><p>Encuentra alternativas según tu necesidad.</p></section></div>
+            <div><span>03</span><section><h3>Ahorra tiempo</h3><p>Explora las categorías de forma sencilla.</p></section></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div>
-            <h3>Profesionales confiables</h3>
-            <p>Conecta con personas que ofrecen soluciones para tu hogar.</p>
-        </div>
+    <section class="contacto seccion contenedor" id="contacto">
+      <div><span class="etiqueta">ESTAMOS PARA AYUDARTE</span><h2>¿Tienes algo que resolver en casa?</h2><p>Explora nuestros servicios y encuentra una opción para lo que necesitas.</p></div>
+      <a href="#servicios" class="boton-principal">Ver servicios <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
 
-        <div>
-            <h3>Ahorra tiempo</h3>
-            <p>Solicita el servicio que necesitas de manera sencilla.</p>
-        </div>
-    </div>
-</section>
-<section class="contacto" id="contacto">
-    <h2>¿Necesitas ayuda en tu hogar?</h2>
-    <p>Encuentra una solución práctica con HogarFlex.</p>
-    <a href="#servicios" class="boton-principal">Ver servicios</a>
-</section>
-    </main>
+  <footer><div class="contenedor footer-contenido"><a href="#inicio" class="logo logo-footer">Hogar<span>Flex</span></a><p>Soluciones prácticas para el cuidado de tu hogar.</p><small>© 2026 HogarFlex. Todos los derechos reservados.</small></div></footer>
 
-    <footer>
-        <p>© 2026 HogarFlex. Proyecto académico de desarrollo web.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <dialog class="modal-solicitud" id="modal-solicitud" aria-labelledby="modal-titulo">
+    <form id="form-solicitud" method="dialog">
+      <button class="cerrar-modal" type="button" id="cerrar-modal" aria-label="Cerrar">×</button>
+      <span class="etiqueta">SOLICITUD DE SERVICIO</span>
+      <h2 id="modal-titulo">Cuéntanos qué necesitas</h2>
+      <p class="modal-intro">Seleccionaste: <strong id="servicio-seleccionado">Servicio</strong></p>
+      <label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+      <label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" placeholder="nombre@correo.com" required>
+      <label for="detalle">¿En qué podemos ayudarte?</label><textarea id="detalle" name="detalle" rows="3" placeholder="Describe brevemente lo que necesitas"></textarea>
+      <button class="boton-principal boton-enviar" type="submit">Revisar solicitud</button>
+      <p class="aviso-formulario">Esta demostración no envía datos a un servidor. La solicitud solo se muestra como confirmación en esta página.</p>
+      <p class="mensaje-formulario" id="mensaje-formulario" role="status" hidden></p>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
 </body>
 </html>
